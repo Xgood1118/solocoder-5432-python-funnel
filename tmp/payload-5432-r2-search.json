@@ -1,0 +1,10 @@
+{
+  "filter": {
+    "conjunction": "and",
+    "conditions": [
+      { "field_name": "github地址", "operator": "contains", "value": ["solocoder-5432-python-funnel"] },
+      { "field_name": "轮次", "operator": "is", "value": ["第二轮"] }
+    ]
+  },
+  "page_size": 100
+}
