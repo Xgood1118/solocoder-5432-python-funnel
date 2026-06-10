@@ -199,13 +199,13 @@ def _generate_recommendations(funnel_data, importance_data):
             recommendations.append({
                 'severity': 'high',
                 'step': step['step_name'],
-                'suggestion': f'{step["step_name"]}→{next_step["step_name"]}转化率仅{rate*100:.1f}%，建议重点优化该环节，排查是否有流程障碍。'
+                'suggestion': f'{step["step_name"]} -> {next_step["step_name"]}转化率仅{rate*100:.1f}%，建议重点优化该环节，排查是否有流程障碍。'
             })
         elif rate < 0.5:
             recommendations.append({
                 'severity': 'medium',
                 'step': step['step_name'],
-                'suggestion': f'{step["step_name"]}→{next_step["step_name"]}转化率{rate*100:.1f}%，有提升空间，可考虑引导优化。'
+                'suggestion': f'{step["step_name"]} -> {next_step["step_name"]}转化率{rate*100:.1f}%，有提升空间，可考虑引导优化。'
             })
 
     top_features = importance_data.get('feature_importance', [])[:3]
@@ -351,7 +351,7 @@ def _do_generate_report(task_id, filepath, report_type, period):
 
         story.append(Paragraph('五、优化建议措施', h2_style))
         for i, rec in enumerate(recommendations, 1):
-            severity_icon = '🔴' if rec['severity'] == 'high' else '🟡' if rec['severity'] == 'medium' else '🔵'
+            severity_icon = '[HIGH]' if rec['severity'] == 'high' else '[MED]' if rec['severity'] == 'medium' else '[INFO]'
             story.append(Paragraph(f'{i}. {severity_icon} {rec["suggestion"]}', body_style))
             story.append(Spacer(1, 0.15*cm))
 

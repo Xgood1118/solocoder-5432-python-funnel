@@ -1,6 +1,13 @@
 import os
 import sys
 import time
+import io
+
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
+if sys.platform == 'win32':
+    os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -30,7 +37,7 @@ def main():
         print(f"  Warning: Scheduler init failed: {e}")
 
     elapsed = time.time() - start_time
-    print(f"\n✓ System ready in {elapsed:.1f}s")
+    print(f"\n[OK] System ready in {elapsed:.1f}s")
     print(f"  - Port: {PORT}")
     print(f"  - Debug: {DEBUG}")
     print(f"  - API base: http://localhost:{PORT}/api")
