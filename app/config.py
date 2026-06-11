@@ -10,7 +10,7 @@ PORT = int(os.environ.get('FUNNEL_PORT', 5000))
 DEBUG = os.environ.get('FUNNEL_DEBUG', 'true').lower() == 'true'
 SECRET_KEY = os.environ.get('FUNNEL_SECRET_KEY', 'funnel-secret-key-2024')
 
-REPORT_DIR = os.path.join(BASE_DIR, 'static', 'reports')
+REPORT_DIR = os.path.join(BASE_DIR, 'data', 'reports')
 os.makedirs(REPORT_DIR, exist_ok=True)
 
 FUNNEL_STEPS = ['visit', 'register', 'activate', 'trial', 'pay', 'renew', 'refer']

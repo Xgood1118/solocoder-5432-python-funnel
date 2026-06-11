@@ -78,6 +78,9 @@ def segment_by_user_type():
 
 
 def segment_by_time_window(window='7日'):
+    if window not in TIME_WINDOWS:
+        raise ValueError(f'Invalid time window: {window}. Must be one of {TIME_WINDOWS}')
+
     events_df, users_df, orders_df, trials_df = _build_base_dfs()
 
     now = datetime.now().timestamp()
@@ -115,6 +118,14 @@ def segment_all():
 
 
 def compare_dimensions(dimension='channel', metric='pay'):
+    valid_dimensions = {'channel', 'device', 'user_type', 'time_window'}
+    valid_metrics = set(FUNNEL_STEPS)
+
+    if dimension not in valid_dimensions:
+        raise ValueError(f'Invalid dimension: {dimension}. Must be one of {sorted(valid_dimensions)}')
+    if metric not in valid_metrics:
+        raise ValueError(f'Invalid metric: {metric}. Must be one of {sorted(valid_metrics)}')
+
     if dimension == 'channel':
         data = segment_by_channel()
     elif dimension == 'device':

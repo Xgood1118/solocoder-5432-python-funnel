@@ -357,7 +357,7 @@ def _do_generate_report(task_id, filepath, report_type, period):
 
         doc.build(story)
 
-        url = f'/static/reports/{os.path.basename(filepath)}?token={_generate_token(task_id)}'
+        url = f'/api/reports/{os.path.basename(filepath)}?token={_generate_token(task_id)}'
 
         storage.update_report_task(task_id, status='completed', url=url, completed_at=datetime.now().isoformat())
 
